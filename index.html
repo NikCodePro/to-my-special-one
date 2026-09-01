@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock My Heart 🔐</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 95%;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #8e44ad;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Button Styling */
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #8e44ad;
+            color: white;
+            box-shadow: 0 8px 15px rgba(142, 68, 173, 0.3);
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.4);
+        }
+
+        /* Game Board */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #8e44ad;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .card.flip {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-front {
+            background: #fbc2eb;
+            color: #fff;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+        }
+
+        .card-front::after {
+            content: '?';
+        }
+
+        .card-back {
+            background: #fff;
+            transform: rotateY(180deg);
+            border: 2px solid #fbc2eb;
+        }
+
+        /* Success Screen */
+        .celebration-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .cheesy-line {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e74c3c;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fad390;
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="introScreen">
+        <h1>Unlock My Heart 🔐</h1>
+        <p>Think you can win my heart? Prove it by finding all the matching pairs!</p>
+        <button id="startBtn">Play Game 🎮</button>
+    </div>
+
+    <div class="container hidden" id="gameScreen">
+        <div class="stats">
+            <span>Moves: <span id="moveCount">0</span></span>
+            <span>Pairs Found: <span id="matchCount">0</span>/8</span>
+        </div>
+        <div class="grid" id="grid">
+            </div>
+    </div>
+
+    <div class="container hidden" id="winScreen">
+        <div class="celebration-icon">🏆💖</div>
+        <h1>You did it!</h1>
+        <p>You found all the matches in <span id="finalMoves"></span> moves!</p>
+        
+        <div class="cheesy-line">
+            "It might have taken you a few moves to beat this game, but it only took me one second to fall for you."
+        </div>
+
+        <button id="whatsappBtn">Claim Your Prize 🎁</button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const introScreen = document.getElementById('introScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const winScreen = document.getElementById('winScreen');
+        
+        const startBtn = document.getElementById('startBtn');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const grid = document.getElementById('grid');
+        
+        const moveCountEl = document.getElementById('moveCount');
+        const matchCountEl = document.getElementById('matchCount');
+        const finalMovesEl = document.getElementById('finalMoves');
+
+        // Game State Variables
+        const emojis = ['🌹', '🍫', '🧸', '🥂', '💌', '💍', '✈️', '📸'];
+        let cardsArray = [...emojis, ...emojis];
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let moves = 0;
+        let matches = 0;
+
+        // Start Game
+        startBtn.addEventListener('click', () => {
+            introScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            initGame();
+        });
+
+        // Initialize Board
+        function initGame() {
+            // Shuffle cards
+            cardsArray.sort(() => Math.random() - 0.5);
+            
+            // Generate HTML
+            cardsArray.forEach(emoji => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+
+                card.innerHTML = `
+                    <div class="card-face card-front"></div>
+                    <div class="card-face card-back">${emoji}</div>
+                `;
+                
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+        }
+
+        // Card Flip Logic
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flip');
+
+            if (!hasFlippedCard) {
+                // First click
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+
+            // Second click
+            secondCard = this;
+            moves++;
+            moveCountEl.innerText = moves;
+            
+            checkForMatch();
+        }
+
+        // Match Logic
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+
+            if (isMatch) {
+                disableCards();
+                matches++;
+                matchCountEl.innerText = matches;
+                
+                // Check Win Condition
+                if (matches === 8) {
+                    setTimeout(() => {
+                        showWinScreen();
+                    }, 1000);
+                }
+            } else {
+                unflipCards();
+            }
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            resetBoard();
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flip');
+                secondCard.classList.remove('flip');
+                resetBoard();
+            }, 1000); // 1 second delay to memorize
+        }
+
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+
+        // Show Win Screen
+        function showWinScreen() {
+            gameScreen.classList.add('hidden');
+            winScreen.classList.remove('hidden');
+            finalMovesEl.innerText = moves;
+        }
+
+        // WhatsApp Redirect
+        whatsappBtn.addEventListener('click', () => {
+            const phoneNumber = "918077967264"; 
+            const message = `Hey! 🥰 I just beat your cute matching game in ${moves} moves! I guess I officially unlocked your heart... where's my prize? 😉💋`;
+            const encodedMessage = encodeURIComponent(message);
+            window.location.href = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        });
+    </script>
+</body>
+</html>
