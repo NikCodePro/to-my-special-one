@@ -1,318 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unlock My Heart 🔐</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>True Love Calculator 💖</title>
+  <style>
+    :root {
+      --primary: #ff4d6d;
+      --primary-hover: #c9184a;
+      --bg-gradient: linear-gradient(135deg, #ffccd5 0%, #ffb3c1 50%, #ff758f 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text: #590d22;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #333;
-            overflow-x: hidden;
-        }
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
 
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            text-align: center;
-            max-width: 500px;
-            width: 95%;
-            position: relative;
-        }
+    /* Floating background hearts */
+    .heart-bg {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 24px;
+      animation: floatUp 8s linear infinite;
+      user-select: none;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-        h1 {
-            font-family: 'Fredoka One', cursive;
-            color: #8e44ad;
-            margin-bottom: 10px;
-            font-size: 2rem;
-        }
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
 
-        p {
-            font-size: 1rem;
-            color: #555;
-            margin-bottom: 20px;
-        }
+    .card {
+      position: relative;
+      z-index: 2;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      padding: 40px 30px;
+      border-radius: 28px;
+      box-shadow: 0 15px 35px rgba(201, 24, 74, 0.3);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s ease;
+    }
 
-        .hidden {
-            display: none !important;
-        }
+    h1 {
+      color: var(--text);
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
 
-        /* Button Styling */
-        button {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            background: #8e44ad;
-            color: white;
-            box-shadow: 0 8px 15px rgba(142, 68, 173, 0.3);
-            margin-top: 20px;
-        }
+    p.subtitle {
+      color: #800f2f;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
 
-        button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.4);
-        }
+    .input-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
 
-        /* Game Board */
-        .stats {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-weight: 600;
-            color: #8e44ad;
-        }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+      margin-left: 4px;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            perspective: 1000px;
-        }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid #ffb3c1;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+      background: #fff;
+      color: var(--text);
+    }
 
-        .card {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            position: relative;
-            cursor: pointer;
-            transform-style: preserve-3d;
-            transition: transform 0.5s;
-        }
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.2);
+    }
 
-        .card.flip {
-            transform: rotateY(180deg);
-        }
+    .heart-divider {
+      font-size: 26px;
+      color: var(--primary);
+      margin: 10px 0;
+      animation: beat 1.2s ease infinite;
+    }
 
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
 
-        .card-front {
-            background: #fbc2eb;
-            color: #fff;
-            font-family: 'Fredoka One', cursive;
-            font-size: 2.5rem;
-        }
+    button {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
 
-        .card-front::after {
-            content: '?';
-        }
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(201, 24, 74, 0.4);
+    }
 
-        .card-back {
-            background: #fff;
-            transform: rotateY(180deg);
-            border: 2px solid #fbc2eb;
-        }
+    button:active {
+      transform: translateY(0);
+    }
 
-        /* Success Screen */
-        .celebration-icon {
-            font-size: 5rem;
-            margin-bottom: 10px;
-            animation: bounce 2s infinite;
-        }
+    /* Results section */
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed #ffb3c1;
+      animation: fadeIn 0.6s ease forwards;
+    }
 
-        .cheesy-line {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #e74c3c;
-            margin: 20px 0;
-            padding: 15px;
-            background: #fad390;
-            border-radius: 10px;
-            font-style: italic;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-20px); }
-            60% { transform: translateY(-10px); }
-        }
-    </style>
+    .percentage-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #fff0f3;
+      border: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-hover);
+      box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.15);
+      transition: all 0.5s ease;
+    }
+
+    .status-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .custom-message {
+      font-size: 15px;
+      color: #800f2f;
+      line-height: 1.5;
+      font-weight: 500;
+      padding: 0 10px;
+    }
+    
+    .magic-glow {
+      animation: superGlow 1.5s ease-in-out infinite alternate;
+      border-color: #ff0a54;
+      color: #ff0a54;
+    }
+    
+    @keyframes superGlow {
+      from { box-shadow: 0 0 10px #ff0a54, inset 0 0 15px rgba(255, 10, 84, 0.2); }
+      to { box-shadow: 0 0 30px #ff0a54, inset 0 0 25px rgba(255, 10, 84, 0.5); }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container" id="introScreen">
-        <h1>Unlock My Heart 🔐</h1>
-        <p>Think you can win my heart? Prove it by finding all the matching pairs!</p>
-        <button id="startBtn">Play Game 🎮</button>
+  <!-- Floating hearts -->
+  <div id="heartContainer"></div>
+
+  <div class="card" id="mainCard">
+    <h1>True Love Meter 💘</h1>
+    <p class="subtitle">Enter names to discover your cosmic connection</p>
+
+    <div class="input-group">
+      <label for="name1">First Name</label>
+      <input type="text" id="name1" placeholder="e.g., Alex" autocomplete="off" />
     </div>
 
-    <div class="container hidden" id="gameScreen">
-        <div class="stats">
-            <span>Moves: <span id="moveCount">0</span></span>
-            <span>Pairs Found: <span id="matchCount">0</span>/8</span>
-        </div>
-        <div class="grid" id="grid">
-            </div>
+    <div class="heart-divider">❤️</div>
+
+    <div class="input-group">
+      <label for="name2">Second Name</label>
+      <input type="text" id="name2" placeholder="e.g., Jordan" autocomplete="off" />
     </div>
 
-    <div class="container hidden" id="winScreen">
-        <div class="celebration-icon">🏆💖</div>
-        <h1>You did it!</h1>
-        <p>You found all the matches in <span id="finalMoves"></span> moves!</p>
-        
-        <div class="cheesy-line">
-            "It might have taken you a few moves to beat this game, but it only took me one second to fall for you."
-        </div>
+    <button id="calcBtn" onclick="calculateLove()">Calculate Chemistry ✨</button>
 
-        <button id="whatsappBtn">Claim Your Prize 🎁</button>
+    <div class="result-box" id="resultBox">
+      <div class="percentage-circle" id="score">0%</div>
+      <div class="status-title" id="statusTitle">Calculating...</div>
+      <div class="custom-message" id="statusMessage"></div>
     </div>
+  </div>
 
-    <script>
-        // DOM Elements
-        const introScreen = document.getElementById('introScreen');
-        const gameScreen = document.getElementById('gameScreen');
-        const winScreen = document.getElementById('winScreen');
+  <script>
+    // Create floating hearts for background
+    const heartContainer = document.getElementById('heartContainer');
+    const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+    
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-bg';
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 8 + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+      heartContainer.appendChild(heart);
+    }
+
+    function calculateLove() {
+      const n1Input = document.getElementById('name1').value.trim();
+      const n2Input = document.getElementById('name2').value.trim();
+
+      if (!n1Input || !n2Input) {
+        alert('Please enter both names first! ✨');
+        return;
+      }
+
+      const btn = document.getElementById('calcBtn');
+      const resultBox = document.getElementById('resultBox');
+      const scoreElement = document.getElementById('score');
+      const titleElement = document.getElementById('statusTitle');
+      const messageElement = document.getElementById('statusMessage');
+
+      btn.disabled = true;
+      btn.innerText = 'Consulting the stars... 🔮';
+      resultBox.style.display = 'block';
+      scoreElement.classList.remove('magic-glow');
+
+      // 1. Format names for checking
+      const n1 = n1Input.toLowerCase();
+      const n2 = n2Input.toLowerCase();
+
+      // 2. The Secret Override for Nikhil & Tanisha
+      const isSoulmates = (n1 === 'nikhil' && n2 === 'tanisha') || (n1 === 'tanisha' && n2 === 'nikhil');
+
+      let targetScore = 0;
+      let title = "";
+      let message = "";
+
+      if (isSoulmates) {
+        // Ultra-romantic override
+        targetScore = 100;
+        title = "Soulmates Detected! ♾️";
+        message = "Nikhil & Tanisha: An exceptional bond! The universe literally made you for each other. A love this pure breaks the calculator! 💖✨";
+      } else {
+        // Honest calculation based on letters
+        let combinedString = n1 + n2;
+        let charSum = 0;
+        for (let i = 0; i < combinedString.length; i++) {
+          charSum += combinedString.charCodeAt(i);
+        }
         
-        const startBtn = document.getElementById('startBtn');
-        const whatsappBtn = document.getElementById('whatsappBtn');
-        const grid = document.getElementById('grid');
+        // Modulo 101 gives a number between 0 and 100. 
+        // We add a little math to ensure it feels random but remains consistent for the same names.
+        targetScore = (charSum * 13) % 101; 
+
+        // Message logic for normal calculations
+        if (targetScore >= 90) {
+          title = "A Beautiful Match! 🌟";
+          message = "Incredible chemistry! You two have something very special.";
+        } else if (targetScore >= 70) {
+          title = "Great Potential! 💕";
+          message = "There's a really strong spark here. Keep the romance alive!";
+        } else if (targetScore >= 40) {
+          title = "It's Complicated 🦋";
+          message = "There is potential, but it might take some work and understanding.";
+        } else {
+          title = "Opposites Attract? 🤷‍♀️";
+          message = "The stars say you're quite different, but love is a mystery that defies logic!";
+        }
+      }
+
+      // Count-up animation
+      let current = 0;
+      const speed = isSoulmates ? 20 : 30; // Slightly faster for the soulmate 100%
+
+      const timer = setInterval(() => {
+        current += 1;
         
-        const moveCountEl = document.getElementById('moveCount');
-        const matchCountEl = document.getElementById('matchCount');
-        const finalMovesEl = document.getElementById('finalMoves');
-
-        // Game State Variables
-        const emojis = ['🌹', '🍫', '🧸', '🥂', '💌', '💍', '✈️', '📸'];
-        let cardsArray = [...emojis, ...emojis];
-        let hasFlippedCard = false;
-        let lockBoard = false;
-        let firstCard, secondCard;
-        let moves = 0;
-        let matches = 0;
-
-        // Start Game
-        startBtn.addEventListener('click', () => {
-            introScreen.classList.add('hidden');
-            gameScreen.classList.remove('hidden');
-            initGame();
-        });
-
-        // Initialize Board
-        function initGame() {
-            // Shuffle cards
-            cardsArray.sort(() => Math.random() - 0.5);
-            
-            // Generate HTML
-            cardsArray.forEach(emoji => {
-                const card = document.createElement('div');
-                card.classList.add('card');
-                card.dataset.emoji = emoji;
-
-                card.innerHTML = `
-                    <div class="card-face card-front"></div>
-                    <div class="card-face card-back">${emoji}</div>
-                `;
-                
-                card.addEventListener('click', flipCard);
-                grid.appendChild(card);
-            });
+        if (current >= targetScore) {
+          current = targetScore;
+          clearInterval(timer);
+          
+          btn.disabled = false;
+          btn.innerText = 'Calculate Again ✨';
+          titleElement.innerText = title;
+          messageElement.innerText = message;
+          
+          // Add the ultra-romantic glowing effect only for Nikhil & Tanisha
+          if (isSoulmates) {
+            scoreElement.classList.add('magic-glow');
+            scoreElement.innerHTML = '100<span style="font-size:20px">%</span>';
+          }
+        }
+        
+        // Only update numbers during animation
+        if(current < targetScore) {
+            scoreElement.innerText = current + '%';
+            titleElement.innerText = 'Calculating...';
+            messageElement.innerText = 'Analyzing name chemistry...';
         }
 
-        // Card Flip Logic
-        function flipCard() {
-            if (lockBoard) return;
-            if (this === firstCard) return;
-
-            this.classList.add('flip');
-
-            if (!hasFlippedCard) {
-                // First click
-                hasFlippedCard = true;
-                firstCard = this;
-                return;
-            }
-
-            // Second click
-            secondCard = this;
-            moves++;
-            moveCountEl.innerText = moves;
-            
-            checkForMatch();
-        }
-
-        // Match Logic
-        function checkForMatch() {
-            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
-
-            if (isMatch) {
-                disableCards();
-                matches++;
-                matchCountEl.innerText = matches;
-                
-                // Check Win Condition
-                if (matches === 8) {
-                    setTimeout(() => {
-                        showWinScreen();
-                    }, 1000);
-                }
-            } else {
-                unflipCards();
-            }
-        }
-
-        function disableCards() {
-            firstCard.removeEventListener('click', flipCard);
-            secondCard.removeEventListener('click', flipCard);
-            resetBoard();
-        }
-
-        function unflipCards() {
-            lockBoard = true;
-            setTimeout(() => {
-                firstCard.classList.remove('flip');
-                secondCard.classList.remove('flip');
-                resetBoard();
-            }, 1000); // 1 second delay to memorize
-        }
-
-        function resetBoard() {
-            [hasFlippedCard, lockBoard] = [false, false];
-            [firstCard, secondCard] = [null, null];
-        }
-
-        // Show Win Screen
-        function showWinScreen() {
-            gameScreen.classList.add('hidden');
-            winScreen.classList.remove('hidden');
-            finalMovesEl.innerText = moves;
-        }
-
-        // WhatsApp Redirect
-        whatsappBtn.addEventListener('click', () => {
-            const phoneNumber = "919193257838"; 
-            const message = `Hey! 🥰 I just beat your cute matching game in ${moves} moves! I guess I officially unlocked your heart... where's my prize? 😉💋`;
-            const encodedMessage = encodeURIComponent(message);
-            window.location.href = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-        });
-    </script>
+      }, speed);
+    }
+  </script>
 </body>
 </html>
