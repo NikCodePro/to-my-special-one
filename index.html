@@ -2,347 +2,1143 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>True Love Calculator 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Tanisha ❤️</title>
+  <meta name="description" content="I made you something." />
+  <meta name="theme-color" content="#0a0e2a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       EDIT THIS PART. Everything personal lives here.
+       ===================================================================== -->
+  <script>
+    const STORY = {
+      to: 'Tanisha',
+      from: 'Nikhil',
+
+      // Chapter 3: the things you love about her. Add or remove as many as you like.
+      reasons: [
+        { emoji: '😄', text: 'Your laugh. Mostly the one you try to hide.' },
+        { emoji: '📱', text: 'How one message from you can fix my whole day.' },
+        { emoji: '🙈', text: 'The way you look at me when I say something silly.' },
+        { emoji: '🫶', text: 'How you care about people, even when nobody notices. I notice.' },
+        { emoji: '😤', text: 'Even your angry face. Sorry, it’s cute.' },
+        { emoji: '🏡', text: 'How any place feels like home when you’re in it.' }
+      ],
+
+      // Photo chapter. While this list is empty, the chapter is skipped.
+      // Put your pictures next to this file and add them like this:
+      //   { src: 'photo1.jpg', caption: 'The day we got caught in the rain' },
+      photos: [
+      ],
+
+      // Chapter 5: your letter. Each line in quotes is one paragraph.
+      letter: [
+        'I’m not always good at saying this out loud, so I turned it into a story.',
+        'I love you. Not only on the good days, when it’s easy. I love you on the tired days, the quiet days, and the days we argue about nothing.',
+        'You make ordinary things feel special. A walk, a call, five minutes of doing nothing at all. When I’m with you, there is nowhere else I want to be.',
+        'Thank you for being you, and for letting me be the one who gets to love you.'
+      ],
+      signOff: 'Yours, always',
+
+      // Optional: put a song next to this file and write its name, e.g. 'our-song.mp3'.
+      // While it is empty, a soft music-box tune plays instead.
+      song: ''
+    };
+  </script>
+
   <style>
+    @property --sky-a { syntax: '<color>'; inherits: false; initial-value: #0a0e2a; }
+    @property --sky-b { syntax: '<color>'; inherits: false; initial-value: #161a45; }
+    @property --sky-c { syntax: '<color>'; inherits: false; initial-value: #2b2a63; }
+
     :root {
-      --primary: #ff4d6d;
-      --primary-hover: #c9184a;
-      --bg-gradient: linear-gradient(135deg, #ffccd5 0%, #ffb3c1 50%, #ff758f 100%);
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --text: #590d22;
+      --heart: #ef2d56;
+      --rose: #ff8fab;
+      --cream: #fff4ea;
+      --plum: #4a1230;
+      --paper: #fffaf0;
+      --serif: 'Rosarivo', 'Palatino Linotype', Palatino, Georgia, serif;
+      --hand: 'La Belle Aurore', 'Segoe Script', 'Bradley Hand', cursive;
+      --dawn: 2.6s cubic-bezier(.4, 0, .2, 1);
+      --out: cubic-bezier(.16, 1, .3, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    /* The sky, chapter by chapter: midnight to morning */
+    body[data-scene="cover"]  { --a: #0d1030; --b: #231a4d; --c: #4a2b62; --back: #1a1640; --land: #0c0b26; --ink: var(--cream); }
+    body[data-scene="before"] { --a: #070a20; --b: #11153b; --c: #23265a; --back: #12163c; --land: #080a1f; --ink: var(--cream); }
+    body[data-scene="you"]    { --a: #0f1036; --b: #2a2060; --c: #57337a; --back: #221b50; --land: #0f0d2c; --ink: var(--cream); }
+    body[data-scene="list"]   { --a: #221b50; --b: #57306e; --c: #b95577; --back: #40265e; --land: #1b1338; --ink: var(--cream); }
+    body[data-scene="photos"] { --a: #2a1e57; --b: #673470; --c: #c96173; --back: #4a2a62; --land: #21163d; --ink: var(--cream); }
+    body[data-scene="meter"]  { --a: #35235f; --b: #833a6e; --c: #e37b6c; --back: #6a3366; --land: #2c1b42; --ink: var(--cream); }
+    body[data-scene="letter"] { --a: #7a447c; --b: #dd7680; --c: #ffbd90; --back: #a3597a; --land: #4a3452; --ink: var(--cream); }
+    body[data-scene="ask"]    { --a: #f0a3a4; --b: #fbc3a4; --c: #ffe2b8; --back: #c08a86; --land: #56705f; --ink: var(--plum); }
+    body[data-scene="always"] { --a: #a8d6ea; --b: #ffe6d6; --c: #ffcfa6; --back: #8fb794; --land: #4f8560; --ink: var(--plum); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    html, body { height: 100%; overflow: hidden; }
 
     body {
-      min-height: 100vh;
-      background: var(--bg-gradient);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-      position: relative;
-      padding: 20px;
+      background: #0a0e2a;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.55;
+      transition: color 1.6s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Floating background hearts */
-    .heart-bg {
-      position: absolute;
-      color: rgba(255, 255, 255, 0.4);
-      font-size: 24px;
-      animation: floatUp 8s linear infinite;
-      user-select: none;
-      z-index: 1;
-      pointer-events: none;
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; border-radius: 12px; }
+
+    /* ---------- The world ---------- */
+    #sky, #stars, #sun, #land, #garden, #hearts { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+    #sky {
+      --sky-a: var(--a); --sky-b: var(--b); --sky-c: var(--c);
+      background: linear-gradient(to bottom, var(--sky-a) 0%, var(--sky-b) 48%, var(--sky-c) 86%);
+      transition: --sky-a var(--dawn), --sky-b var(--dawn), --sky-c var(--dawn);
     }
 
-    @keyframes floatUp {
-      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.8; }
-      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
+    #stars, #land, #garden, #sun, #hearts { pointer-events: none; }
+    #sky, #stars { z-index: -3; }
+    #sun { z-index: -1; }
+    #hearts { z-index: 8; }
+    body[data-scene="always"] #hearts { z-index: -2; }
 
-    .card {
-      position: relative;
-      z-index: 2;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      padding: 40px 30px;
-      border-radius: 28px;
-      box-shadow: 0 15px 35px rgba(201, 24, 74, 0.3);
-      width: 100%;
-      max-width: 420px;
+    #sun {
+      inset: auto; left: 50%; top: var(--sun-top, 80px);
+      width: var(--sun-size, 320px); height: auto;
+      margin-left: calc(var(--sun-size, 320px) / -2);
+      overflow: visible;
+      transform: translateY(110vh);
+      transition: transform 1s ease-in;
+      filter: drop-shadow(0 0 46px rgba(255, 120, 120, .65));
+    }
+    body[data-scene="always"] #sun { transform: none; transition: transform 3.4s var(--out) .2s; }
+    #sun path { transform-box: fill-box; transform-origin: center; animation: beat 2.6s ease-in-out infinite; }
+
+    #land path { transition: fill var(--dawn); }
+    #land .back { fill: var(--back); }
+    #land .front { fill: var(--land); }
+
+    .flower {
+      position: absolute; width: 22px; height: 40px; margin: -38px 0 0 -11px;
+      transform-origin: 50% 100%; transform: scale(0);
+      transition: transform 1.1s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .flower.up { transform: scale(var(--s, 1)); }
+    .flower g { transform-box: view-box; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+
+    /* ---------- The two little hearts ---------- */
+    .walker {
+      position: fixed; left: 0; top: 0; z-index: 5;
+      width: var(--walker, 70px); height: calc(var(--walker, 70px) * 1.125);
+      pointer-events: none; opacity: 0; transition: opacity .8s ease;
+    }
+    .walker.here { opacity: 1; }
+    .walker > svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .walker .body { transform-box: view-box; transform-origin: 50% 95%; animation: breathe 2.8s ease-in-out infinite; }
+    .walker .leg { transform-box: fill-box; transform-origin: 50% 0; }
+    .walker.walking .body { animation: bob .38s ease-in-out infinite alternate; }
+    .walker.walking .leg.l { animation: step .38s ease-in-out infinite alternate; }
+    .walker.walking .leg.r { animation: step .38s ease-in-out infinite alternate-reverse; }
+    .walker .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+    #her .eyes { animation-delay: 1.3s; }
+    .walker .flat, .walker .arm { opacity: 0; transition: opacity .6s ease; }
+    .walker.glum .flat { opacity: 1; }
+    .walker.glum .smile, .walker.glum .blush { opacity: 0; }
+    .walker .smile, .walker .blush { transition: opacity .6s ease; }
+    body[data-scene="always"] .walker:not(.walking) .arm { opacity: 1; }
+
+    .bubble {
+      position: absolute; left: 50%; bottom: 100%; width: 46px; height: 46px; margin-left: -23px;
+      display: grid; place-items: center; font-size: 25px; line-height: 1;
+      background: var(--paper); border-radius: 50% 50% 50% 12px;
+      box-shadow: 0 6px 18px rgba(20, 5, 30, .28);
+      transform: scale(0); transform-origin: 20% 100%;
+      transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .bubble.on { transform: scale(1); }
+
+    /* ---------- Story pages ---------- */
+    .scene {
+      position: fixed; z-index: 10; left: 0; right: 0;
+      top: calc(60px + env(safe-area-inset-top)); bottom: var(--floor, 280px);
+      padding: 0 24px;
+      display: grid; align-content: center; justify-items: center; gap: clamp(12px, var(--room, 470px) * .05, 26px);
       text-align: center;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      transition: transform 0.3s ease;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .scene.leaving { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+
+    h1, h2 {
+      font-weight: 400; font-size: clamp(22px, min(7.4vw, var(--room, 470px) * .066), 46px); line-height: 1.2;
+      letter-spacing: -.01em; text-wrap: balance; outline: none;
+    }
+    .words { display: grid; gap: clamp(8px, var(--room, 470px) * .028, 14px); max-width: min(34ch, 100%); }
+    .words p { text-wrap: balance; }
+    .chapter { font-family: var(--hand); font-size: clamp(21px, var(--room, 470px) * .054, 27px); line-height: 1.2; opacity: .88; }
+
+    .rise { animation: rise 1.2s var(--out) both; animation-delay: calc(var(--i, 0) * 1s); }
+
+    .pill {
+      min-height: 52px; padding: 12px 28px; border-radius: 26px;
+      background: var(--cream); color: var(--plum);
+      box-shadow: 0 10px 28px rgba(20, 5, 30, .3);
+      transition: transform .25s var(--out), background .25s ease;
+    }
+    .pill:hover { background: #fff; transform: translateY(-2px); }
+    .pill:active { transform: scale(.96); }
+    .pill.red { background: #cf1f48; color: #fff; }
+    .pill.red:hover { background: #b9163d; }
+
+    #next {
+      position: fixed; z-index: 20; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+      translate: -50% 0; white-space: nowrap;
+      opacity: 0; visibility: hidden;
+      transition: opacity .6s ease, visibility 0s .6s, transform .25s var(--out), background .25s ease;
+    }
+    #next.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+    /* ---------- Top bar ---------- */
+    #progress {
+      position: fixed; z-index: 20; top: calc(10px + env(safe-area-inset-top)); left: 14px;
+      display: flex; list-style: none; transition: opacity .6s ease;
+    }
+    #progress button { width: 30px; height: 44px; display: grid; place-items: center; }
+    #progress button:disabled { cursor: default; }
+    #progress svg { width: 17px; height: 17px; fill: transparent; stroke: currentColor; stroke-width: 2; opacity: .6; transition: fill .5s ease, stroke .5s ease, opacity .5s ease, transform .5s var(--out); }
+    #progress .done svg { fill: var(--heart); stroke: var(--heart); opacity: 1; }
+    #progress .now svg { transform: scale(1.35); }
+    #sound { position: fixed; z-index: 20; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; display: grid; place-items: center; }
+    #sound svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #sound .off { display: none; }
+    #sound[aria-pressed="false"] .off { display: block; }
+    #sound[aria-pressed="false"] .waves { display: none; }
+    body[data-scene="cover"] #progress, body[data-scene="cover"] #sound { opacity: 0; visibility: hidden; }
+
+    /* ---------- Cover: the envelope ---------- */
+    .envelope { position: relative; width: min(300px, 76vw); aspect-ratio: 3 / 2; perspective: 900px; }
+    .envelope.rise { animation: rise 1.2s var(--out) .4s both, hover 5s ease-in-out 1.6s infinite; }
+    .envelope .inside { position: absolute; inset: 0; background: #c9667f; border-radius: 8px; box-shadow: 0 26px 60px rgba(0, 0, 0, .45); }
+    .envelope .note { position: absolute; left: 7%; right: 7%; top: 8%; bottom: 8%; background: var(--paper); border-radius: 4px; transition: transform .9s var(--out) .45s; }
+    .envelope .front { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; }
+    .envelope .front::before { content: ''; position: absolute; inset: 0; background: #f4a9b6; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+    .envelope .front::after { content: ''; position: absolute; inset: 0; background: #f9bcc6; clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
+    .envelope .flap { position: absolute; inset: 0 0 38% 0; background: #ffd0d7; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .6s ease-in, z-index 0s .45s; }
+    .envelope .seal { position: absolute; left: 50%; top: 58%; width: 84px; height: 84px; margin: -42px 0 0 -42px; display: grid; place-items: center; transition: transform .35s ease, opacity .35s ease; }
+    .envelope .seal svg { width: 62px; height: 62px; fill: var(--heart); filter: drop-shadow(0 4px 8px rgba(90, 10, 35, .45)); animation: beat 1.5s ease-in-out infinite; }
+    .envelope.open .seal { transform: scale(1.7); opacity: 0; }
+    .envelope.open .flap { transform: rotateX(180deg); z-index: -1; }
+    .envelope.open .note { transform: translateY(-52%); }
+    #cover p { text-wrap: balance; }
+    #cover:has(.open) > :not(.envelope) { animation: ink .35s ease reverse both; }
+
+    /* ---------- Chapter 2: join the stars ---------- */
+    .constellation { position: relative; width: min(290px, 72vw, var(--room, 470px) * .5); aspect-ratio: 1 / .94; }
+    .constellation > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .constellation line { stroke: #ffe3a8; stroke-width: .9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s ease; }
+    .constellation line.on { stroke-dashoffset: 0; }
+    .constellation .fill { fill: var(--heart); opacity: 0; transition: opacity 1.6s ease; transform-box: fill-box; transform-origin: center; }
+    .constellation.whole .fill { opacity: .92; animation: beat 1.8s ease-in-out infinite; }
+    .star { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; display: grid; place-items: center; }
+    .star svg { width: 22px; height: 22px; fill: #cfd3ff; transition: fill .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), filter .4s ease; animation: twinkle 2s ease-in-out infinite; animation-delay: var(--d); }
+    .star.lit svg { fill: #ffe3a8; transform: scale(1.35); filter: drop-shadow(0 0 8px #ffd27a); animation: none; }
+
+    /* ---------- Chapter 3: cards ---------- */
+    .deck { position: relative; width: min(290px, 76vw); height: min(300px, var(--room, 470px) * .5); touch-action: pan-y; }
+    .card {
+      position: absolute; inset: 0; padding: 22px;
+      display: grid; align-content: center; justify-items: center; gap: 14px;
+      border-radius: 20px; color: var(--plum); background: var(--paper);
+      box-shadow: 0 16px 36px rgba(20, 5, 30, .32);
+      transform: translateY(calc(var(--o) * 6px)) rotate(calc(var(--o) * var(--tilt) * 1deg));
+      transition: transform .7s var(--out), opacity .5s ease;
+      font-size: 21px; line-height: 1.4; text-wrap: balance;
+    }
+    .card:nth-child(3n + 2) { background: #ffe9ec; }
+    .card:nth-child(3n) { background: #fff0d4; }
+    .card .big { font-size: 54px; line-height: 1.1; }
+    .card.top .big { animation: pop .7s cubic-bezier(.34, 1.56, .64, 1); }
+    .card.gone { transform: translate(calc(var(--dir) * 120vw), -40px) rotate(calc(var(--dir) * 28deg)); opacity: 0; }
+    .card.photo { background: #fff; padding: 12px 12px 8px; border-radius: 6px; grid-template-rows: 1fr auto; align-content: stretch; gap: 6px; font-family: var(--hand); font-size: 22px; }
+    .card.photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 3px; }
+    .card.photo:not(:has(img)) { grid-template-rows: auto; align-content: center; }
+    #photos .deck { height: min(350px, var(--room, 470px) * .54); }
+    .count { font-size: 16px; margin-top: 14px; opacity: .85; }
+
+    /* ---------- Chapter 4: hold the heart ---------- */
+    .meter {
+      position: relative; width: min(230px, 58vw, var(--room, 470px) * .44); aspect-ratio: 1; display: grid; place-items: center;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .meter svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: beat var(--tempo, 1.6s) ease-in-out infinite; }
+    .meter .shell { fill: rgba(40, 10, 45, .45); stroke: var(--cream); stroke-width: .5; }
+    .meter .level { fill: var(--heart); }
+    .meter output { position: relative; margin-top: -8%; color: #fff; font-size: clamp(20px, var(--room, 470px) * .066, 34px); font-variant-numeric: lining-nums tabular-nums; pointer-events: none; }
+    .meter.full output { font-size: clamp(48px, var(--room, 470px) * .16, 76px); line-height: 1; }
+    .meter.full svg { filter: drop-shadow(0 0 26px rgba(255, 100, 120, .9)); }
+
+    /* ---------- Chapter 5: the letter ---------- */
+    #letter { bottom: calc(96px + env(safe-area-inset-bottom)); padding: 0 16px; }
+    .paper {
+      position: relative; width: min(560px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
+      padding: 30px 26px 26px; text-align: left; border-radius: 6px;
+      background: var(--paper); color: #4b1a33; box-shadow: 0 24px 60px rgba(60, 15, 50, .4);
+      font-family: var(--hand); font-size: 23px; line-height: 1.5;
+      animation: unfold 1.1s var(--out) both;
+    }
+    .paper::after { content: ''; position: sticky; bottom: -26px; display: block; height: 70px; margin: -70px -26px 0; background: linear-gradient(rgba(255, 250, 240, 0), var(--paper)); pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+    .paper.more::after { opacity: 1; }
+    .paper h2 { font-size: 32px; margin-bottom: 12px; letter-spacing: 0; }
+    .paper p + p { margin-top: 13px; }
+    .paper .sign { margin-top: 20px; text-align: right; }
+    .paper .sign b { display: block; font-weight: 400; font-size: 34px; line-height: 1.2; color: #c81e46; }
+    .paper span { animation: ink .7s ease both; animation-delay: calc(.7s + var(--w) * 55ms); }
+    .paper.done span { animation: none; }
+
+    /* ---------- The question and the ending ---------- */
+    .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    #always { color: #fff; gap: 8px; }
+    #always h2 { font-size: calc(var(--sun-size, 320px) * .125); line-height: 1.15; }
+    #always .vow { font-size: max(16px, calc(var(--sun-size, 320px) * .05)); line-height: 1.4; max-width: calc(var(--sun-size, 320px) * .58); }
+    #always .name { font-family: var(--hand); font-size: max(22px, calc(var(--sun-size, 320px) * .075)); line-height: 1.2; }
+
+    #wipe { position: fixed; z-index: 40; width: 100px; height: 100px; margin: -50px 0 0 -50px; fill: var(--heart); pointer-events: none; transform: scale(0); }
+
+    @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.07); } 28% { transform: scale(1); } 42% { transform: scale(1.05); } 60% { transform: scale(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes ink { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes unfold { from { opacity: 0; transform: translateY(60px) rotate(-3deg) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes hover { 50% { transform: translateY(-10px); } }
+    @keyframes twinkle { 50% { transform: scale(.7); opacity: .6; } }
+    @keyframes pop { from { transform: scale(.3) rotate(-20deg); } to { transform: none; } }
+    @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    @keyframes breathe { 50% { transform: scale(1.02, .97); } }
+    @keyframes bob { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-4px) rotate(4deg); } }
+    @keyframes step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+    @media (max-height: 700px) { body { font-size: 17px; } .card { font-size: 18px; padding: 14px; gap: 8px; } .card .big { font-size: 42px; } }
+    @media (min-width: 700px) and (min-height: 600px) { body { font-size: 21px; } .words { max-width: 620px; } .paper { padding: 40px 44px 34px; font-size: 25px; } }
+
+    /* Phones held sideways */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .scene:not(#letter):not(#always):not(#before) { grid-auto-flow: column; align-items: center; justify-content: center; gap: 36px; }
+      body { font-size: 16px; }
+      .words { max-width: 40ch; }
+      .envelope { width: 210px; }
+      .constellation { width: var(--room); }
+      .deck, #photos .deck { width: 250px; height: var(--room); }
+      .count { margin: 0; }
+      .card { font-size: 17px; padding: 12px; gap: 6px; }
+      .card .big { font-size: 34px; }
+      .meter { width: var(--room); }
+      #next { bottom: 10px; min-height: 44px; padding: 8px 22px; }
+      #letter { bottom: 62px; }
+      #always .vow, #always .name, body[data-scene="always"] .bubble { display: none; }
     }
 
-    h1 {
-      color: var(--text);
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    p.subtitle {
-      color: #800f2f;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .input-group {
-      margin-bottom: 18px;
-      text-align: left;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--text);
-      margin-bottom: 6px;
-      margin-left: 4px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 2px solid #ffb3c1;
-      font-size: 16px;
-      outline: none;
-      transition: all 0.3s ease;
-      background: #fff;
-      color: var(--text);
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.2);
-    }
-
-    .heart-divider {
-      font-size: 26px;
-      color: var(--primary);
-      margin: 10px 0;
-      animation: beat 1.2s ease infinite;
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-
-    button {
-      width: 100%;
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 16px;
-      font-size: 17px;
-      font-weight: 700;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
-      transition: all 0.3s ease;
-      margin-top: 10px;
-    }
-
-    button:hover {
-      background: var(--primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(201, 24, 74, 0.4);
-    }
-
-    button:active {
-      transform: translateY(0);
-    }
-
-    /* Results section */
-    .result-box {
-      display: none;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 2px dashed #ffb3c1;
-      animation: fadeIn 0.6s ease forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .percentage-circle {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: #fff0f3;
-      border: 4px solid var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--primary-hover);
-      box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.15);
-      transition: all 0.5s ease;
-    }
-
-    .status-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .custom-message {
-      font-size: 15px;
-      color: #800f2f;
-      line-height: 1.5;
-      font-weight: 500;
-      padding: 0 10px;
-    }
-    
-    .magic-glow {
-      animation: superGlow 1.5s ease-in-out infinite alternate;
-      border-color: #ff0a54;
-      color: #ff0a54;
-    }
-    
-    @keyframes superGlow {
-      from { box-shadow: 0 0 10px #ff0a54, inset 0 0 15px rgba(255, 10, 84, 0.2); }
-      to { box-shadow: 0 0 30px #ff0a54, inset 0 0 25px rgba(255, 10, 84, 0.5); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     }
   </style>
 </head>
-<body>
+<body data-scene="cover">
 
-  <!-- Floating hearts -->
-  <div id="heartContainer"></div>
+  <!-- The world behind the words -->
+  <div id="sky"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <svg id="sun" viewBox="-17 -13 34 31" aria-hidden="true">
+    <defs><radialGradient id="sunFill" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e0325a" /><stop offset="1" stop-color="#c91c45" /></radialGradient></defs>
+    <path fill="url(#sunFill)" />
+  </svg>
+  <svg id="land" aria-hidden="true"><path class="back" /><path class="front" /></svg>
+  <div id="garden" aria-hidden="true"></div>
 
-  <div class="card" id="mainCard">
-    <h1>True Love Meter 💘</h1>
-    <p class="subtitle">Enter names to discover your cosmic connection</p>
-
-    <div class="input-group">
-      <label for="name1">First Name</label>
-      <input type="text" id="name1" placeholder="e.g., Alex" autocomplete="off" />
-    </div>
-
-    <div class="heart-divider">❤️</div>
-
-    <div class="input-group">
-      <label for="name2">Second Name</label>
-      <input type="text" id="name2" placeholder="e.g., Jordan" autocomplete="off" />
-    </div>
-
-    <button id="calcBtn" onclick="calculateLove()">Calculate Chemistry ✨</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="percentage-circle" id="score">0%</div>
-      <div class="status-title" id="statusTitle">Calculating...</div>
-      <div class="custom-message" id="statusMessage"></div>
-    </div>
+  <div class="walker glum" id="him" aria-hidden="true">
+    <div class="bubble"></div>
+    <svg viewBox="0 0 64 72">
+      <g class="leg l"><path d="M25 48v20h-5" fill="none" stroke="#7d1230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g class="leg r"><path d="M39 48v20h5" fill="none" stroke="#7d1230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g class="body">
+        <path class="arm" d="M54 34q6 8 12 6" fill="none" stroke="#7d1230" stroke-width="4" stroke-linecap="round" />
+        <path d="M32 57C11 41 2 30 2 18A15.4 15.4 0 0 1 32 12 15.4 15.4 0 0 1 62 18C62 30 53 41 32 57Z" fill="#ef2d56" />
+        <g class="eyes" fill="#3a0a1e"><circle cx="23" cy="25" r="3.2" /><circle cx="41" cy="25" r="3.2" /></g>
+        <path class="smile" d="M26 33q6 6 12 0" fill="none" stroke="#3a0a1e" stroke-width="2.4" stroke-linecap="round" />
+        <path class="flat" d="M28 36q4-2.5 8 0" fill="none" stroke="#3a0a1e" stroke-width="2.4" stroke-linecap="round" />
+        <g class="blush" fill="#ffb3c1" opacity=".75"><ellipse cx="15" cy="31" rx="4" ry="2.6" /><ellipse cx="49" cy="31" rx="4" ry="2.6" /></g>
+      </g>
+    </svg>
   </div>
 
+  <div class="walker" id="her" aria-hidden="true">
+    <div class="bubble"></div>
+    <svg viewBox="0 0 64 72">
+      <g class="leg l"><path d="M25 48v20h-5" fill="none" stroke="#b0486a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g class="leg r"><path d="M39 48v20h5" fill="none" stroke="#b0486a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g class="body">
+        <path class="arm" d="M10 34q-6 8-12 6" fill="none" stroke="#b0486a" stroke-width="4" stroke-linecap="round" />
+        <path d="M32 57C11 41 2 30 2 18A15.4 15.4 0 0 1 32 12 15.4 15.4 0 0 1 62 18C62 30 53 41 32 57Z" fill="#ff8fab" />
+        <g class="eyes" fill="#3a0a1e"><circle cx="23" cy="25" r="3.2" /><circle cx="41" cy="25" r="3.2" /></g>
+        <path class="smile" d="M26 33q6 6 12 0" fill="none" stroke="#3a0a1e" stroke-width="2.4" stroke-linecap="round" />
+        <g class="blush" fill="#ef4d74" opacity=".6"><ellipse cx="15" cy="31" rx="4" ry="2.6" /><ellipse cx="49" cy="31" rx="4" ry="2.6" /></g>
+        <g transform="translate(51 6)"><g fill="#fffaf0"><circle cy="-5" r="3.8" /><circle cx="4.8" cy="-1.5" r="3.8" /><circle cx="3" cy="4" r="3.8" /><circle cx="-3" cy="4" r="3.8" /><circle cx="-4.8" cy="-1.5" r="3.8" /></g><circle r="3" fill="#ffc94d" /></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The story -->
+  <main>
+    <section class="scene" id="cover">
+      <h1 class="rise"><span data-to></span>, I made you something.</h1>
+      <div class="envelope rise" style="--i:.4">
+        <div class="inside"></div>
+        <div class="note"></div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <button class="seal" id="open" aria-label="Open the envelope"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12 2 8a5.2 5.2 0 0 1 10-2.2A5.2 5.2 0 0 1 22 8c0 4-3 7.500-10 13Z" /></svg></button>
+      </div>
+      <p class="rise" style="--i:.9">Tap the heart to open it</p>
+    </section>
+
+    <section class="scene" id="before" hidden>
+      <div class="words" style="gap:20px">
+        <p class="chapter rise">Before you</p>
+        <h2 class="rise" style="--i:.6" tabindex="-1">Once there was a heart that thought it was doing fine.</h2>
+        <p class="rise" style="--i:2.2">It woke up. It went places. It came home.</p>
+        <p class="rise" style="--i:3.8">It didn’t know it was waiting for someone.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="you" hidden>
+      <div class="words" aria-live="polite">
+        <p class="chapter rise">Then, one night</p>
+        <h2 class="rise" style="--i:.4" tabindex="-1"></h2>
+        <p class="rise sub" style="--i:.9"></p>
+      </div>
+      <div class="constellation rise" style="--i:1.2">
+        <svg viewBox="0 0 100 94" aria-hidden="true"><path class="fill" d="M50 90C30 76 6 56 6 33 6 18 14 8 26 8c11 0 19 7 24 18C55 15 63 8 74 8c12 0 20 10 20 25 0 23-24 43-44 57Z" /><g></g></svg>
+      </div>
+    </section>
+
+    <section class="scene" id="list" hidden>
+      <div class="words">
+        <p class="chapter rise">Little things</p>
+        <h2 class="rise" style="--i:.4" tabindex="-1">The heart started keeping a list.</h2>
+      </div>
+      <button class="deck rise" style="--i:.9"></button>
+      <p class="count rise" style="--i:1.2"></p>
+    </section>
+
+    <section class="scene" id="photos" hidden>
+      <div class="words">
+        <p class="chapter rise">Us</p>
+        <h2 class="rise" style="--i:.4" tabindex="-1">And it kept every moment.</h2>
+      </div>
+      <button class="deck rise" style="--i:.9"></button>
+      <p class="count rise" style="--i:1.2"></p>
+    </section>
+
+    <section class="scene" id="meter" hidden>
+      <div class="words" aria-live="polite">
+        <p class="chapter rise">How much</p>
+        <h2 class="rise" style="--i:.4" tabindex="-1"></h2>
+        <p class="rise sub" style="--i:.9"></p>
+      </div>
+      <button class="meter rise" style="--i:1.2" aria-label="Press and hold to measure my love">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs><clipPath id="meterClip"><path d="M12 21.500C5 16 1.500 12.500 1.500 8.200a5.500 5.500 0 0 1 10.500-2.300A5.500 5.500 0 0 1 22.500 8.200c0 4.300-3.500 7.800-10.500 13.300Z" /></clipPath></defs>
+          <path class="shell" d="M12 21.500C5 16 1.500 12.500 1.500 8.200a5.500 5.500 0 0 1 10.500-2.300A5.500 5.500 0 0 1 22.500 8.200c0 4.300-3.500 7.800-10.500 13.300Z" />
+          <g clip-path="url(#meterClip)"><rect class="level" x="0" y="22" width="24" height="24" /></g>
+        </svg>
+        <output aria-live="off">Hold me</output>
+      </button>
+    </section>
+
+    <section class="scene" id="letter" hidden>
+      <div class="paper" tabindex="0" aria-label="A letter"></div>
+    </section>
+
+    <section class="scene" id="ask" hidden>
+      <div class="words">
+        <p class="chapter rise">One question</p>
+        <h2 class="rise" style="--i:.6" tabindex="-1"><span data-to></span>, will you keep writing this story with me?</h2>
+      </div>
+      <div class="choices rise" style="--i:2">
+        <button class="pill red" data-yes="1">Yes 💖</button>
+        <button class="pill" data-yes="4">Yes, a thousand times 💞</button>
+      </div>
+    </section>
+
+    <section class="scene" id="always" hidden>
+      <h2 class="rise" style="--i:2.4" tabindex="-1">I love you,<br /><span data-to></span></h2>
+      <p class="vow rise" style="--i:3.4">Today, tomorrow, and on every page after.</p>
+      <p class="name rise" style="--i:4.2" data-from></p>
+    </section>
+  </main>
+
+  <nav aria-label="Chapters"><ol id="progress"></ol></nav>
+  <button id="sound" aria-label="Music" aria-pressed="true">
+    <svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" /><path class="waves" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /><path class="off" d="m16 9.500 5 5m0-5-5 5" /></svg>
+  </button>
+  <button class="pill" id="next"></button>
+
+  <svg id="wipe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2.200A5.200 5.200 0 0 1 22 8c0 4-3 7.500-10 13Z" /></svg>
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
   <script>
-    // Create floating hearts for background
-    const heartContainer = document.getElementById('heartContainer');
-    const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
-    
-    for (let i = 0; i < 25; i++) {
-      const heart = document.createElement('div');
-      heart.className = 'heart-bg';
-      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = 5 + Math.random() * 8 + 's';
-      heart.style.animationDelay = Math.random() * 5 + 's';
-      heart.style.fontSize = 14 + Math.random() * 20 + 'px';
-      heartContainer.appendChild(heart);
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const SVG = 'http://www.w3.org/2000/svg';
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HEART = 'M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2.200A5.200 5.200 0 0 1 22 8c0 4-3 7.500-10 13Z';
+
+    document.title = `For ${STORY.to} ❤️`;
+    $$('[data-to]').forEach(el => { el.textContent = STORY.to; });
+    $$('[data-from]').forEach(el => { el.textContent = STORY.from; });
+
+    /* =============== Chapters =============== */
+    // stars: how bright the stars are. hearts: floating hearts per second. flowers: how many have grown.
+    // at: where the two hearts stand, as a share of the screen width from the middle.
+    const SCENES = [
+      { id: 'cover',  stars: .8,  hearts: .8,  flowers: 0,  at: .36 },
+      { id: 'before', stars: .35, hearts: 0,   flowers: 0,  at: .36, next: 'Then what happened?' },
+      { id: 'you',    stars: .5,  hearts: 0,   flowers: 0,  at: .36, next: 'Keep reading' },
+      { id: 'list',   stars: .8,  hearts: 1,   flowers: 3,  at: .32, next: 'There’s more' },
+      { id: 'photos', stars: .7,  hearts: 1,   flowers: 5,  at: .22, next: 'Keep going' },
+      { id: 'meter',  stars: .35, hearts: 1.2, flowers: 8,  at: .2,  next: 'One more thing' },
+      { id: 'letter', stars: .1,  hearts: 1,   flowers: 12, at: .17, next: 'Turn the page' },
+      { id: 'ask',    stars: 0,   hearts: 2,   flowers: 16, at: .14 },
+      { id: 'always', stars: 0,   hearts: 5,   flowers: 22, at: 0,   next: 'Read it again' }
+    ].filter(s => s.id !== 'photos' || STORY.photos.length);
+
+    let index = 0, furthest = 0, moving = false, timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const nextBtn = $('#next');
+
+    function showNext(delay = 0) { later(() => nextBtn.classList.add('on'), calm ? 0 : delay); }
+
+    function go(to) {
+      if (moving || to === index || !SCENES[to]) return;
+      moving = true;
+      timers.forEach(clearTimeout);
+      timers = [];
+      nextBtn.classList.remove('on');
+      const from = $('#' + SCENES[index].id);
+      from.classList.add('leaving');
+      setTimeout(() => {
+        from.hidden = true;
+        from.classList.remove('leaving');
+        index = to;
+        furthest = Math.max(furthest, to);
+        enter();
+        moving = false;
+      }, calm ? 0 : 450);
     }
 
-    function calculateLove() {
-      const n1Input = document.getElementById('name1').value.trim();
-      const n2Input = document.getElementById('name2').value.trim();
+    function enter() {
+      const scene = SCENES[index], el = $('#' + scene.id);
+      document.body.dataset.scene = scene.id;
+      $('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--a').trim();
+      world.starGlow = scene.stars;
+      world.rate = scene.hearts;
+      world.ring = false;
+      him.el.classList.toggle('here', index > 0);
+      him.el.classList.toggle('glum', scene.id === 'before' || scene.id === 'you');
+      her.el.classList.toggle('here', index > 2);
+      walkTo(scene.at);
+      flowers.forEach((f, i) => setTimeout(() => f.classList.toggle('up', i < scene.flowers), calm ? 0 : i * 70));
+      if (scene.next) nextBtn.textContent = scene.next;
+      el.hidden = false;
+      drawProgress();
+      (ENTER[scene.id] || (() => {}))(el);
+      const heading = $('h2', el) || $('.paper', el);
+      if (heading) heading.focus({ preventScroll: true });
+    }
 
-      if (!n1Input || !n2Input) {
-        alert('Please enter both names first! ✨');
-        return;
-      }
+    nextBtn.addEventListener('click', () => SCENES[index].id === 'always' ? restart() : go(index + 1));
 
-      const btn = document.getElementById('calcBtn');
-      const resultBox = document.getElementById('resultBox');
-      const scoreElement = document.getElementById('score');
-      const titleElement = document.getElementById('statusTitle');
-      const messageElement = document.getElementById('statusMessage');
+    function restart() {
+      wipe(innerWidth / 2, innerHeight / 2, () => {
+        $('#always').hidden = true;
+        nextBtn.classList.remove('on');
+        timers.forEach(clearTimeout);
+        timers = [];
+        index = 1;
+        him.x = null; her.x = null;
+        enter();
+      });
+    }
 
-      btn.disabled = true;
-      btn.innerText = 'Consulting the stars... 🔮';
-      resultBox.style.display = 'block';
-      scoreElement.classList.remove('magic-glow');
+    const progress = $('#progress');
+    SCENES.slice(1).forEach((scene, i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg>`;
+      b.setAttribute('aria-label', `Chapter ${i + 1}`);
+      b.addEventListener('click', () => go(i + 1));
+      li.append(b);
+      progress.append(li);
+    });
+    function drawProgress() {
+      $$('button', progress).forEach((b, i) => {
+        b.disabled = i + 1 > furthest;
+        b.classList.toggle('done', i + 1 <= furthest);
+        b.classList.toggle('now', i + 1 === index);
+        if (i + 1 === index) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+    }
 
-      // 1. Format names for checking
-      const n1 = n1Input.toLowerCase();
-      const n2 = n2Input.toLowerCase();
+    /* A heart grows from where you tapped until it fills the screen */
+    function wipe(x, y, swap) {
+      if (moving) return;
+      moving = true;
+      const el = $('#wipe');
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      const full = Math.hypot(innerWidth, innerHeight) / 100 * 3.4;
+      const grow = el.animate([{ transform: 'scale(0)' }, { transform: `scale(${full})` }], { duration: calm ? 1 : 950, easing: 'cubic-bezier(.6,0,.8,.3)', fill: 'forwards' });
+      grow.onfinish = () => {
+        swap();
+        const fade = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 1 : 900, easing: 'ease-out' });
+        fade.onfinish = () => { grow.cancel(); moving = false; };
+      };
+    }
 
-      // 2. The Secret Override for Nikhil & Tanisha
-      const isSoulmates = (n1 === 'nikhil' && n2 === 'tanisha') || (n1 === 'tanisha' && n2 === 'nikhil');
+    /* =============== What happens in each chapter =============== */
+    const ENTER = {
+      before() {
+        showNext(5200);
+        later(() => say(him, '💭', 2600), 2400);
+      },
 
-      let targetScore = 0;
-      let title = "";
-      let message = "";
-
-      if (isSoulmates) {
-        // Ultra-romantic override
-        targetScore = 100;
-        title = "Soulmates Detected! ♾️";
-        message = "Nikhil & Tanisha: An exceptional bond! The universe literally made you for each other. A love this pure breaks the calculator! 💖✨";
-      } else {
-        // Honest calculation based on letters
-        let combinedString = n1 + n2;
-        let charSum = 0;
-        for (let i = 0; i < combinedString.length; i++) {
-          charSum += combinedString.charCodeAt(i);
+      you(el) {
+        const box = $('.constellation', el), lines = $('g', box), title = $('h2', el), sub = $('.sub', el);
+        const points = [[50, 90], [23, 67], [6, 35], [25, 8], [50, 26], [75, 8], [94, 35], [77, 67]];
+        title.textContent = 'Something lit up the sky.';
+        sub.textContent = 'Tap the stars to see what it was.';
+        box.classList.remove('whole');
+        $$('.star', box).forEach(s => s.remove());
+        lines.replaceChildren(...points.map((p, i) => {
+          const q = points[(i + 1) % points.length], line = document.createElementNS(SVG, 'line');
+          Object.entries({ x1: p[0], y1: p[1], x2: q[0], y2: q[1], pathLength: 1 }).forEach(([k, v]) => line.setAttribute(k, v));
+          return line;
+        }));
+        const lit = new Set();
+        points.forEach(([x, y], i) => {
+          const star = document.createElement('button');
+          star.className = 'star';
+          star.style.cssText = `left:${x}%;top:${y / .94}%;--d:${-i * .31}s`;
+          star.setAttribute('aria-label', `Star ${i + 1} of ${points.length}`);
+          star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500 14.600 9.400 22.500 12 14.600 14.600 12 22.500 9.400 14.600 1.500 12 9.400 9.400Z"/></svg>';
+          star.addEventListener('click', () => {
+            if (lit.has(i)) return;
+            lit.add(i);
+            star.classList.add('lit');
+            star.setAttribute('aria-pressed', 'true');
+            music.chime(lit.size - 1);
+            const r = star.getBoundingClientRect();
+            burst(r.left + 24, r.top + 24, 4);
+            points.forEach((_, k) => { if (lit.has(k) && lit.has((k + 1) % points.length)) lines.children[k].classList.add('on'); });
+            if (lit.size === points.length) later(found, calm ? 0 : 800);
+          });
+          box.append(star);
+        });
+        function found() {
+          box.classList.add('whole');
+          world.starGlow = 1;
+          world.rate = 1.5;
+          const r = box.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2, 36);
+          title.textContent = `And there you were, ${STORY.to}.`;
+          sub.textContent = 'The whole sky looked different after that.';
+          him.el.classList.remove('glum');
+          her.el.classList.add('here');
+          say(him, '😳', 2600);
+          later(() => say(her, '👋', 2600), 900);
+          showNext(2200);
         }
-        
-        // Modulo 101 gives a number between 0 and 100. 
-        // We add a little math to ensure it feels random but remains consistent for the same names.
-        targetScore = (charSum * 13) % 101; 
+      },
 
-        // Message logic for normal calculations
-        if (targetScore >= 90) {
-          title = "A Beautiful Match! 🌟";
-          message = "Incredible chemistry! You two have something very special.";
-        } else if (targetScore >= 70) {
-          title = "Great Potential! 💕";
-          message = "There's a really strong spark here. Keep the romance alive!";
-        } else if (targetScore >= 40) {
-          title = "It's Complicated 🦋";
-          message = "There is potential, but it might take some work and understanding.";
-        } else {
-          title = "Opposites Attract? 🤷‍♀️";
-          message = "The stars say you're quite different, but love is a mystery that defies logic!";
+      list(el) {
+        deck(el, STORY.reasons, (card, r) => {
+          const big = document.createElement('span');
+          big.className = 'big';
+          big.textContent = r.emoji;
+          card.append(big, document.createTextNode(r.text));
+        }, SCENES[index].at, .2, 'Tap the card for the next one');
+      },
+
+      photos(el) {
+        deck(el, STORY.photos, (card, p) => {
+          card.classList.add('photo');
+          const img = document.createElement('img');
+          img.src = p.src;
+          img.alt = '';
+          img.onerror = () => img.remove();
+          card.append(img, document.createTextNode(p.caption || ''));
+        }, SCENES[index].at, .2, 'Tap for the next photo');
+      },
+
+      meter(el) {
+        const btn = $('.meter', el), out = $('output', el), level = $('.level', el), title = $('h2', el), sub = $('.sub', el);
+        title.textContent = 'I tried to measure it once. The meter stopped at 100%.';
+        sub.textContent = 'Press and hold the heart to see the real number.';
+        btn.classList.remove('full');
+        let amount = 0, holding = false, since = 0, last = 0, done = false;
+
+        function draw() {
+          level.setAttribute('y', 22 - amount * 20);
+          btn.style.setProperty('--tempo', (1.6 - amount).toFixed(1) + 's');
+          const n = amount < .35 ? amount / .35 * 100 : 100 * Math.pow(99999, (amount - .35) / .65);
+          out.textContent = !amount ? 'Hold me' : amount >= 1 ? '∞' : Math.round(n).toLocaleString('en-IN') + '%';
         }
+        function add(v) {
+          if (done) return;
+          amount = Math.min(1, amount + v);
+          draw();
+          if (amount >= 1) finish();
+        }
+        function tick(now) {
+          if (!holding || done) return;
+          add((now - last) / 4200);
+          if (Math.random() < amount * .5) {
+            const r = btn.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height / 2, 1);
+          }
+          last = now;
+          requestAnimationFrame(tick);
+        }
+        function press() { if (holding || done) return; holding = true; since = last = performance.now(); requestAnimationFrame(tick); }
+        function release() {
+          if (!holding) return;
+          holding = false;
+          if (performance.now() - since < 220) add(.1); // quick taps count too
+        }
+        function finish() {
+          done = true;
+          holding = false;
+          btn.classList.add('full');
+          const r = btn.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+          music.chime(7);
+          if (navigator.vibrate) navigator.vibrate([60, 90, 60]);
+          title.textContent = 'It ran out of numbers.';
+          sub.textContent = 'So did I.';
+          say(him, '🥰', 2800);
+          later(() => say(her, '☺️', 2600), 700);
+          showNext(1600);
+        }
+        btn.onpointerdown = e => { btn.setPointerCapture(e.pointerId); press(); };
+        btn.onpointerup = btn.onpointercancel = btn.onblur = release;
+        btn.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } };
+        btn.onkeyup = release;
+        btn.oncontextmenu = e => e.preventDefault();
+        draw();
+      },
+
+      letter(el) {
+        const paper = $('.paper', el);
+        let w = 0;
+        const write = (tag, text, cls) => {
+          const node = document.createElement(tag);
+          if (cls) node.className = cls;
+          text.split(' ').forEach((word, i) => {
+            const span = document.createElement('span');
+            span.style.setProperty('--w', w++);
+            span.textContent = word;
+            if (i) node.append(' ');
+            node.append(span);
+          });
+          return node;
+        };
+        paper.classList.remove('done');
+        const parts = [write('h2', STORY.to + ','), ...STORY.letter.map(t => write('p', t))];
+        const sign = write('p', STORY.signOff, 'sign');
+        sign.append(write('b', STORY.from));
+        paper.replaceChildren(...parts, sign);
+        $('h2', paper).tabIndex = -1;
+        paper.scrollTop = 0;
+
+        const words = $$('span', paper), began = performance.now();
+        let written = calm, steering = false;
+        function check() {
+          const more = paper.scrollHeight - paper.clientHeight - paper.scrollTop > 30;
+          paper.classList.toggle('more', more);
+          if (written && !more) nextBtn.classList.add('on');
+        }
+        function finish() { written = true; paper.classList.add('done'); check(); }
+        function follow() { // keep the word being written in view, unless she is scrolling herself
+          if (written) return;
+          const n = Math.floor((performance.now() - began - 700) / 55);
+          if (n >= words.length + 8) return finish();
+          const word = words[clamp(n, 0, words.length - 1)];
+          if (!steering && word.getBoundingClientRect().bottom > paper.getBoundingClientRect().bottom - 70) paper.scrollBy({ top: 110, behavior: 'smooth' });
+          later(follow, 400);
+        }
+        paper.onscroll = check;
+        paper.onwheel = paper.ontouchmove = () => { steering = true; };
+        paper.onclick = finish; // tap to skip the writing
+        check();
+        follow();
+      },
+
+      ask() {
+        later(() => say(him, '🥺', 3600), 2200);
+      },
+
+      always() {
+        later(() => { world.ring = true; }, calm ? 0 : 2600);
+        later(() => say(him, '😘', 4000), calm ? 0 : 5200);
+        later(() => say(her, '🥰', 4000), calm ? 0 : 5800);
+        showNext(6500);
       }
+    };
 
-      // Count-up animation
-      let current = 0;
-      const speed = isSoulmates ? 20 : 30; // Slightly faster for the soulmate 100%
+    function deck(el, items, fill, from, until, hint) {
+      const box = $('.deck', el), count = $('.count', el);
+      let top = 0;
+      const cards = items.map((item, i) => {
+        const card = document.createElement('span');
+        card.className = 'card';
+        card.style.setProperty('--tilt', i % 2 ? 2.4 : -2);
+        card.style.setProperty('--dir', i % 2 ? 1 : -1);
+        card.style.zIndex = items.length - i;
+        fill(card, item);
+        return card;
+      });
+      box.replaceChildren(...cards);
+      function draw() {
+        cards.forEach((c, i) => {
+          c.style.setProperty('--o', clamp(i - top, 0, 3));
+          c.classList.toggle('gone', i < top);
+          c.classList.toggle('top', i === top);
+          c.setAttribute('aria-hidden', i !== top);
+        });
+        count.textContent = top ? `${top + 1} of ${items.length}` : items.length > 1 ? hint : '';
+        if (top === items.length - 1) showNext(1200);
+      }
+      function advance() {
+        const r = box.getBoundingClientRect();
+        if (top >= items.length - 1) return burst(r.left + r.width / 2, r.top + r.height / 2, 8);
+        top++;
+        music.chime(top);
+        burst(r.left + r.width / 2, r.top + 20, 10);
+        walkTo(from + (until - from) * top / (items.length - 1)); // every card brings them closer
+        say(top % 2 ? her : him, pick(['☺️', '💗', '🙈', '😊', '💕']), 1500);
+        draw();
+      }
+      let startX = 0;
+      box.onclick = advance;
+      box.onpointerdown = e => { startX = e.clientX; };
+      box.onpointerup = e => { if (e.pointerType === 'touch' && Math.abs(e.clientX - startX) > 40) advance(); };
+      draw();
+    }
 
-      const timer = setInterval(() => {
-        current += 1;
-        
-        if (current >= targetScore) {
-          current = targetScore;
-          clearInterval(timer);
-          
-          btn.disabled = false;
-          btn.innerText = 'Calculate Again ✨';
-          titleElement.innerText = title;
-          messageElement.innerText = message;
-          
-          // Add the ultra-romantic glowing effect only for Nikhil & Tanisha
-          if (isSoulmates) {
-            scoreElement.classList.add('magic-glow');
-            scoreElement.innerHTML = '100<span style="font-size:20px">%</span>';
+    /* =============== Hills, flowers and the two hearts =============== */
+    const world = { w: 0, h: 0, hill: 0, size: 70, sun: null, starGlow: .8, glow: .8, rate: .8, ring: false };
+    const him = { el: $('#him'), side: -1, x: null, goal: 0 };
+    const her = { el: $('#her'), side: 1, x: null, goal: 0 };
+    const ground = u => world.h - world.hill * (.55 + .45 * Math.exp(-(((u - .5) / .3) ** 2)));
+    const sunPoint = t => [16 * Math.sin(t) ** 3, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
+
+    $('#sun path').setAttribute('d', 'M' + Array.from({ length: 120 }, (_, i) => sunPoint(i / 120 * Math.PI * 2).map(n => n.toFixed(2)).join(' ')).join('L') + 'Z');
+
+    const flowers = Array.from({ length: 22 }, (_, i) => {
+      const el = document.createElementNS(SVG, 'svg');
+      el.setAttribute('viewBox', '0 0 22 40');
+      el.setAttribute('class', 'flower');
+      el.innerHTML = `<g style="animation-delay:${(-i * .47).toFixed(2)}s"><path d="M11 40V16M11 30q-6-1-7-6 6 0 7 6" fill="none" stroke="#3c6b4b" stroke-width="2" stroke-linecap="round"/><path transform="translate(1 0) scale(.84)" d="${HEART}" fill="${['#ef2d56', '#ff8fab', '#ffc2a1', '#fff4ea'][i % 4]}"/></g>`;
+      el.dataset.u = (((i * .618) % 1) * .96 + .02).toFixed(3);
+      el.dataset.deep = (i * 7) % 18;
+      el.style.setProperty('--s', (.7 + (i * 37 % 50) / 100).toFixed(2));
+      $('#garden').append(el);
+      return el;
+    });
+
+    function walkTo(at) {
+      const half = world.size * .5 / world.w;
+      [him, her].forEach(p => {
+        p.goal = .5 + p.side * Math.max(at, half);
+        if (p.x === null || calm) p.x = p.goal;
+      });
+    }
+
+    function say(who, emoji, ms) {
+      const b = $('.bubble', who.el);
+      b.textContent = emoji;
+      b.classList.add('on');
+      clearTimeout(who.hush);
+      who.hush = setTimeout(() => b.classList.remove('on'), ms);
+    }
+
+    function layout() {
+      const w = world.w = innerWidth, h = world.h = innerHeight;
+      world.hill = clamp(h * .27, 96, 230);
+      world.size = clamp(h * .085, 36, 74);
+      const room = h - world.hill - world.size - 78;
+      const size = Math.min(w * .92, room * 1.08, 560);
+      world.sun = { size, x: w / 2, top: 62 + (room - size * 31 / 34) / 2 };
+      const root = document.documentElement.style;
+      root.setProperty('--floor', world.hill + world.size + 14 + 'px');
+      root.setProperty('--room', h - world.hill - world.size - 74 + 'px');
+      root.setProperty('--walker', world.size + 'px');
+      root.setProperty('--sun-size', size + 'px');
+      root.setProperty('--sun-top', world.sun.top + 'px');
+
+      const trace = f => 'M0 ' + h + Array.from({ length: 61 }, (_, i) => `L${(i / 60 * w).toFixed(1)} ${f(i / 60).toFixed(1)}`).join('') + `L${w} ${h}Z`;
+      $('#land .back').setAttribute('d', trace(u => h - world.hill * (.92 + .2 * Math.sin(u * 7 + 2.4) + .07 * Math.sin(u * 17))));
+      $('#land .front').setAttribute('d', trace(ground));
+      flowers.forEach(f => { f.style.left = f.dataset.u * w + 'px'; f.style.top = ground(+f.dataset.u) + +f.dataset.deep + 'px'; });
+
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      [starCanvas, heartCanvas].forEach(c => { c.width = w * dpr; c.height = h * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); });
+      stars = Array.from({ length: clamp(Math.round(w * h / 3600), 90, 320) }, () => ({ x: rand(0, w), y: rand(0, h * .78), r: rand(.5, 1.7), p: rand(0, 6.3), s: rand(.5, 1.8) }));
+      walkTo(SCENES[index].at);
+    }
+
+    /* =============== Stars and floating hearts =============== */
+    const starCanvas = $('#stars'), heartCanvas = $('#hearts');
+    const sky = starCanvas.getContext('2d'), air = heartCanvas.getContext('2d');
+    let stars = [], bits = [], shooting = null, starsDrawn = false;
+
+    const sprite = paint => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 72;
+      paint(c.getContext('2d'));
+      return c;
+    };
+    const heartSprites = ['#ef2d56', '#ff5c7f', '#ff8fab', '#ffc2cf'].map(color => sprite(g => {
+      g.scale(3, 3);
+      g.fillStyle = color;
+      g.fill(new Path2D(HEART));
+    }));
+    const emojiSprites = ['💖', '💕', '💗', '💘', '🌹', '✨'].map(e => sprite(g => {
+      g.font = '54px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(e, 36, 40);
+    }));
+    const anySprite = () => Math.random() < .68 ? pick(heartSprites) : pick(emojiSprites);
+
+    function burst(x, y, n) {
+      if (calm) n = Math.min(n, 6);
+      for (let i = 0; i < n && bits.length < 420; i++) {
+        const a = rand(0, Math.PI * 2), v = rand(60, 120 + n * 5);
+        bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 70, g: 150, size: rand(14, 30), rot: rand(-.5, .5), vr: rand(-2, 2), age: 0, life: rand(1.1, 2.2), img: anySprite(), sway: 0 });
+      }
+    }
+    function drift() {
+      bits.push({ x: rand(0, world.w), y: world.h + 20, vx: 0, vy: -rand(45, 95), g: 0, size: rand(12, 26), rot: rand(-.3, .3), vr: rand(-.3, .3), age: 0, life: rand(8, 13), img: anySprite(), sway: rand(10, 26) });
+    }
+
+    let before = performance.now(), due = 0;
+    function frame(now) {
+      const dt = Math.min(.05, (now - before) / 1000), t = now / 1000, { w, h } = world;
+      before = now;
+
+      // Stars
+      world.glow += (world.starGlow - world.glow) * Math.min(1, dt * 1.4);
+      if (world.glow > .01 || starsDrawn) {
+        sky.clearRect(0, 0, w, h);
+        starsDrawn = world.glow > .01;
+        if (starsDrawn) {
+          sky.fillStyle = '#fff6e0';
+          for (const s of stars) {
+            sky.globalAlpha = world.glow * (calm ? .7 : .55 + .45 * Math.sin(t * s.s + s.p));
+            sky.beginPath();
+            sky.arc(s.x, s.y, s.r, 0, 6.3);
+            sky.fill();
+          }
+          if (!shooting && !calm && world.glow > .3 && Math.random() < dt / 7) shooting = { x: rand(w * .3, w), y: rand(0, h * .25), age: 0 };
+          if (shooting) {
+            const k = shooting.age += dt, x = shooting.x - k * 520, y = shooting.y + k * 230;
+            const trail = sky.createLinearGradient(x, y, x + 110, y - 49);
+            trail.addColorStop(0, 'rgba(255,246,224,.95)');
+            trail.addColorStop(1, 'rgba(255,246,224,0)');
+            sky.globalAlpha = world.glow * Math.max(0, 1 - k);
+            sky.strokeStyle = trail;
+            sky.lineWidth = 2;
+            sky.beginPath();
+            sky.moveTo(x, y);
+            sky.lineTo(x + 110, y - 49);
+            sky.stroke();
+            if (k > 1) shooting = null;
           }
         }
-        
-        // Only update numbers during animation
-        if(current < targetScore) {
-            scoreElement.innerText = current + '%';
-            titleElement.innerText = 'Calculating...';
-            messageElement.innerText = 'Analyzing name chemistry...';
-        }
+      }
 
-      }, speed);
+      // The two hearts walking
+      for (const p of [him, her]) {
+        if (p.x === null) continue;
+        const gap = p.goal - p.x, pace = Math.max(.07, Math.abs(gap) * .5) * dt, walking = Math.abs(gap) > .002;
+        p.x = walking ? p.x + clamp(gap, -pace, pace) : p.goal;
+        p.el.classList.toggle('walking', walking);
+        p.el.style.transform = `translate(${p.x * w - world.size / 2}px, ${ground(p.x) - world.size * 1.09}px)`;
+      }
+
+      // Floating hearts
+      if (!calm) {
+        due += world.rate * dt;
+        while (due > 1) { due--; drift(); }
+      }
+      air.clearRect(0, 0, w, h);
+      bits = bits.filter(b => (b.age += dt) < b.life && b.y > -40);
+      for (const b of bits) {
+        b.vy += b.g * dt;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.rot += b.vr * dt;
+        const k = b.age / b.life;
+        air.globalAlpha = Math.min(1, b.age * 5) * (k > .6 ? (1 - k) / .4 : 1) * (b.sway ? .75 : 1);
+        air.setTransform(1, 0, 0, 1, 0, 0);
+        const d = heartCanvas.width / w;
+        air.setTransform(d * Math.cos(b.rot), d * Math.sin(b.rot), -d * Math.sin(b.rot), d * Math.cos(b.rot), d * (b.x + Math.sin(b.age * 1.6) * b.sway), d * b.y);
+        air.drawImage(b.img, -b.size / 2, -b.size / 2, b.size, b.size);
+        air.setTransform(d, 0, 0, d, 0, 0);
+      }
+
+      // A chain of tiny hearts travelling around the heart-shaped sun
+      ringIn += ((world.ring ? 1 : 0) - ringIn) * Math.min(1, dt * 1.6);
+      if (ringIn > .01) {
+        const { size, x, top } = world.sun, unit = size / 34, n = 46;
+        for (let i = 0; i < n; i++) {
+          const [px, py] = sunPoint((i / n) * Math.PI * 2 + (calm ? 0 : t * .12));
+          const s = (i % 3 ? 11 : 17) * (calm ? 1 : 1 + .2 * Math.sin(t * 3 + i)), spread = 1.08 + (1 - ringIn) * 1.2;
+          air.globalAlpha = ringIn;
+          air.drawImage(heartSprites[i % 4], x + px * unit * spread - s / 2, top + 15.5 * unit + (py - 2.5) * unit * spread - s / 2, s, s);
+        }
+      }
+      air.globalAlpha = 1;
+      requestAnimationFrame(frame);
     }
+    let ringIn = 0;
+
+    /* =============== Music =============== */
+    const music = (() => {
+      let ctx, out, song, on = true, step = 0, nextAt = 0;
+      const beat = .4;
+      const bass = [[48, 55, 60, 64], [43, 55, 59, 62], [45, 52, 60, 64], [41, 53, 57, 60]];
+      const tune = [
+        76, 0, 0, 79, 0, 0, 84, 0,   83, 0, 0, 79, 0, 74, 0, 0,   76, 0, 0, 72, 0, 0, 81, 0,   79, 0, 77, 0, 76, 0, 72, 0,
+        76, 0, 79, 0, 0, 0, 72, 0,   74, 0, 0, 71, 0, 0, 67, 0,   72, 0, 0, 76, 0, 0, 69, 0,   72, 0, 0, 0, 0, 0, 0, 0
+      ];
+      const notes = [72, 74, 76, 79, 81, 84, 86, 88];
+
+      function pluck(midi, at, loud, ring) {
+        const f = 440 * 2 ** ((midi - 69) / 12);
+        [[1, 1, ring], [2, .22, ring * .5], [4, .1, ring * .2]].forEach(([mult, vol, len]) => {
+          const osc = ctx.createOscillator(), env = ctx.createGain();
+          osc.frequency.value = f * mult;
+          env.gain.setValueAtTime(0, at);
+          env.gain.linearRampToValueAtTime(loud * vol, at + .008);
+          env.gain.exponentialRampToValueAtTime(.0001, at + len);
+          osc.connect(env).connect(out);
+          osc.start(at);
+          osc.stop(at + len + .05);
+        });
+      }
+      function schedule() {
+        if (!on || ctx.state !== 'running' || song) return;
+        if (nextAt < ctx.currentTime) nextAt = ctx.currentTime + .1;
+        while (nextAt < ctx.currentTime + 1.2) {
+          const chord = bass[Math.floor(step / 8) % 4];
+          pluck(chord[[0, 1, 2, 3, 2, 1, 2, 1][step % 8]], nextAt, .09, 1.6);
+          if (tune[step]) pluck(tune[step], nextAt, .16, 2.4);
+          step = (step + 1) % tune.length;
+          nextAt += beat;
+        }
+      }
+      return {
+        start() {
+          if (ctx) return;
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!Audio) return;
+          ctx = new Audio();
+          out = ctx.createGain();
+          out.gain.value = .55;
+          const echo = ctx.createDelay(1), back = ctx.createGain(), limit = ctx.createDynamicsCompressor();
+          echo.delayTime.value = beat * .75;
+          back.gain.value = .28;
+          out.connect(limit);
+          out.connect(echo).connect(back).connect(echo);
+          back.connect(limit);
+          limit.connect(ctx.destination);
+          if (STORY.song) {
+            song = document.createElement('audio');
+            song.src = STORY.song;
+            song.loop = true;
+            song.volume = .6;
+            song.play().catch(() => { song = null; }); // missing file: fall back to the music box
+          }
+          ctx.resume();
+          setInterval(schedule, 300);
+        },
+        toggle() {
+          on = !on;
+          $('#sound').setAttribute('aria-pressed', on);
+          this.sync();
+        },
+        sync() {
+          if (!ctx) return;
+          const play = on && !document.hidden;
+          if (play) ctx.resume(); else ctx.suspend();
+          if (song) { if (play) song.play().catch(() => {}); else song.pause(); }
+        },
+        chime(i) { if (ctx && on) pluck(notes[i % notes.length], ctx.currentTime, .2, 1.8); }
+      };
+    })();
+
+    /* =============== Taps and keys =============== */
+    $('#open').addEventListener('click', e => {
+      const env = $('.envelope');
+      if (env.classList.contains('open') || moving) return;
+      env.classList.add('open');
+      music.start();
+      const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      burst(x, y, 26);
+      setTimeout(() => wipe(x, y, () => {
+        $('#cover').hidden = true;
+        index = furthest = 1;
+        enter();
+      }), calm ? 0 : 1100);
+    });
+
+    $$('[data-yes]').forEach(b => b.addEventListener('click', () => {
+      if (moving) return;
+      const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, much = +b.dataset.yes;
+      burst(x, y, 50);
+      wipe(x, y, () => {
+        $('#ask').hidden = true;
+        timers.forEach(clearTimeout);
+        timers = [];
+        index = furthest = SCENES.length - 1;
+        enter();
+        for (let i = 0; i < much * 3; i++) later(() => burst(rand(.15, .85) * world.w, rand(.15, .6) * world.h, 24), 2600 + i * 420);
+      });
+    }));
+
+    $('#sound').addEventListener('click', () => music.toggle());
+    document.addEventListener('visibilitychange', () => music.sync());
+    document.addEventListener('pointerdown', e => { if (index && !e.target.closest('button, .paper')) burst(e.clientX, e.clientY, 5); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && nextBtn.classList.contains('on')) nextBtn.click();
+      if (e.key === 'ArrowLeft' && index > 1) go(index - 1);
+    });
+    addEventListener('resize', layout);
+
+    layout();
+    requestAnimationFrame(frame);
   </script>
 </body>
 </html>
